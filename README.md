@@ -1,46 +1,50 @@
 # Payment Integration & EMI Workflow POC
 
-## Repository Overview
+## Overview
 
-This repository demonstrates a lightweight proof-of-concept for integrating a third-party payment provider into a loan EMI workflow. The project focuses on payment orchestration, webhook handling, transaction validation, and monitoring considerations from a Technical Product Management perspective.
+This project is a simple proof-of-concept built to simulate how a third-party payment provider can be integrated into an EMI payment workflow. The idea behind this POC was to explore common payment-related challenges such as failed transactions, delayed updates, duplicate callbacks, and retry handling — all of which are very common in real-world payment systems.
 
-The POC was inspired by real-world experience working on EMI and payment workflows at Freecharge (an Axis Bank company).
+The implementation focuses not just on APIs, but also on the operational side of payment systems including webhook orchestration, transaction validation, monitoring, and reliability considerations from a Technical Product Management perspective.
+
+This was inspired by practical exposure to EMI and payment workflows while working at Freecharge (an Axis Bank company).
 
 ---
 
 # Tech Stack
 
 * Python
-* Flask APIs
-* REST Integration
+* Flask
+* REST APIs
 * Postman
 * SQL
 * JSON Webhooks
-* Git/GitHub
+* Git & GitHub
 
 ---
 
-# Problem Statement
+# What Problem Does This Solve?
 
-Customers making EMI payments often face issues related to:
+In EMI payment systems, customers can sometimes experience issues like:
 
-* Payment failures
-* Delayed status updates
-* Duplicate transactions
-* Retry handling
-* Inconsistent webhook responses
+* Payments getting stuck in pending state
+* Delayed payment confirmations
+* Duplicate payment callbacks
+* Failed transactions without proper retry handling
+* Inconsistent provider webhook responses
 
-This POC demonstrates a simplified workflow to improve transaction reliability and observability.
+Even small gaps in these flows can create poor customer experience and operational overhead for support teams.
+
+This POC demonstrates a simplified approach to handling these scenarios more reliably.
 
 ---
 
-# Key Features
+# Key Components
 
 ## 1. Payment Initiation API
 
-Creates a mock EMI payment request.
+This API creates a mock EMI payment request and simulates sending it to a payment provider.
 
-### Sample Endpoint
+### Endpoint
 
 ```bash
 POST /api/payment/initiate
@@ -61,9 +65,11 @@ POST /api/payment/initiate
 
 ## 2. Webhook Listener
 
-Handles payment success/failure callbacks from the provider.
+A webhook endpoint is used to receive asynchronous payment status updates from the provider.
 
-### Sample Endpoint
+The goal here is to simulate how payment gateways notify backend systems about transaction success or failure.
+
+### Endpoint
 
 ```bash
 POST /api/payment/webhook
@@ -81,24 +87,29 @@ POST /api/payment/webhook
 
 ---
 
-## 3. Retry Logic
+## 3. Retry Handling
 
-Implements basic retry handling for failed transactions.
+Basic retry logic has been added for failed transactions to simulate how payment systems attempt recovery before marking a transaction as permanently failed.
+
+This helps reduce payment drop-offs caused by temporary provider or network issues.
 
 ---
 
 ## 4. Transaction Monitoring
 
-Tracks:
+The project also includes simple monitoring considerations to track:
 
-* Success rate
-* Failure rate
+* Successful transactions
+* Failed payments
 * Retry attempts
 * Pending transactions
+* Webhook processing status
+
+These are important operational metrics typically monitored by product and engineering teams.
 
 ---
 
-# Sample Flask Code
+# Sample Flask Implementation
 
 ```python
 from flask import Flask, request, jsonify
@@ -132,7 +143,7 @@ if __name__ == '__main__':
 
 ---
 
-# SQL Validation Example
+# Sample SQL Validation Query
 
 ```sql
 SELECT transaction_id,
@@ -142,43 +153,50 @@ FROM emi_transactions
 WHERE payment_status = 'FAILED';
 ```
 
----
-
-# Product Thinking Demonstrated
-
-This POC highlights:
-
-* API-first product thinking
-* Payment lifecycle understanding
-* Error handling and resiliency
-* Cross-functional coordination requirements
-* Monitoring and observability considerations
-* Customer experience impact during payment failures
+This query can be used to identify failed EMI transactions along with retry attempts for operational analysis.
 
 ---
 
-# Future Enhancements
+# Product & System Thinking Covered
 
-* Add Stripe/Razorpay sandbox integration
-* Introduce authentication tokens
-* Add dashboard metrics
-* Add automated retry queues
-* Add cloud deployment
+This POC touches multiple areas that are important in payment product workflows:
+
+* API-first integration design
+* Understanding of payment lifecycle management
+* Webhook orchestration
+* Failure handling and resiliency
+* Transaction observability and monitoring
+* Cross-functional coordination between product, engineering, and operations
+* Customer experience considerations during payment failures
+
+---
+
+# Possible Future Improvements
+
+Some enhancements that can be added in future iterations:
+
+* Integration with Stripe or Razorpay sandbox
+* Authentication and token validation
+* Automated retry queues
+* Dashboard for transaction metrics
+* Cloud deployment setup
+* Idempotency handling for duplicate callbacks
+* Logging and alerting improvements
 
 ---
 
 # GitHub Repository Description
 
-A lightweight payment integration and EMI workflow proof-of-concept demonstrating API orchestration, webhook handling, transaction monitoring, and retry logic from a Technical Product Management perspective.
+Lightweight proof-of-concept demonstrating EMI payment workflows, payment gateway integration, webhook handling, retry mechanisms, and transaction monitoring from a Technical Product Management perspective.
 
 ---
 
-# Suggested GitHub Repository Name
+# Suggested Repository Name
 
-payment-integration-emi-poc
+`payment-integration-emi-poc`
 
 ---
 
 # Suggested README Headline
 
-Technical Product Management POC focused on payment integration workflows, EMI transaction handling, webhook orchestration, and operational monitoring.
+Technical Product Management focused POC showcasing payment integration workflows, EMI transaction handling, webhook orchestration, retry management, and operational monitoring.
